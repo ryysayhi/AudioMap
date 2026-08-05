@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AudioMap learns fine-grained, timestamped audio captions with verifiable semantic and temporal rewards."
+    />
+    <meta name="theme-color" content="#eaf1f6" />
+    <title>
+      AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense
+      Audio Captioning
+    </title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="paper-header">
+      <div class="container">
+        <h1>
+          <span>AudioMap:</span> Cloze-and-Choice Reinforcement Learning for
+          Time-Aware Dense Audio Captioning
+        </h1>
+        <p class="paper-tagline">
+          Learning fine-grained acoustic evidence and event-time grounding
+          through verifiable reinforcement-learning rewards.
+        </p>
+
+        <!-- Replace these disabled controls with anchors when public URLs are available. -->
+        <div class="resource-actions" aria-label="Project resources">
+          <button
+            class="resource-button"
+            type="button"
+            aria-label="Paper on arXiv, coming soon"
+            title="Coming soon"
+            disabled
+          >
+            <img
+              class="resource-icon"
+              src="assets/icon-arxiv.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Paper</span>
+          </button>
+          <button
+            class="resource-button"
+            type="button"
+            aria-label="Dataset on Hugging Face, coming soon"
+            title="Coming soon"
+            disabled
+          >
+            <img
+              class="resource-icon"
+              src="assets/icon-huggingface.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Dataset</span>
+          </button>
+          <button
+            class="resource-button"
+            type="button"
+            aria-label="Code on GitHub, coming soon"
+            title="Coming soon"
+            disabled
+          >
+            <img
+              class="resource-icon"
+              src="assets/icon-github.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Code</span>
+          </button>
+          <button
+            class="resource-button"
+            type="button"
+            aria-label="Model on Hugging Face, coming soon"
+            title="Coming soon"
+            disabled
+          >
+            <img
+              class="resource-icon"
+              src="assets/icon-huggingface.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Model</span>
+          </button>
+        </div>
+        <p class="resource-note">
+          Dataset, code, and model releases are coming soon.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="section demos">
+        <div class="container">
+          <p class="section-kicker">Model outputs</p>
+          <h2>Demos</h2>
+          <p class="section-lead">
+            One model produces timestamped, fine-grained captions from either
+            audio alone or paired audio-visual input. The outputs are shown
+            verbatim.
+          </p>
+
+          <div class="demo-grid">
+            <article class="demo-card">
+              <div class="demo-heading">
+                <div>
+                  <span class="input-label">Audio-only input</span>
+                  <h3>Workshop process</h3>
+                </div>
+                <!--<span class="sample-id">0002017</span>-->
+              </div>
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/0002017-poster.png"
+              >
+                <source src="assets/0002017.mp4" type="video/mp4" />
+                Your browser does not support HTML video.
+              </video>
+              <p class="demo-summary">
+                Without access to frames, AudioMap temporally organizes the tool
+                sounds, background music, shift to instructional speech, and
+                music-only ending.
+              </p>
+              <p class="demo-note">
+                The source video is displayed for playback context. Its visual
+                stream was withheld from the model.
+              </p>
+              <details>
+                <summary>Click to view the full generated caption</summary>
+                <p class="caption">
+                  At 0:00, the audio begins with a continuous, upbeat
+                  instrumental track featuring a steady drum kit beat, a
+                  bassline, and rhythmic electric guitar strumming, establishing
+                  a moderate-fast, 4/4 tempo that loops throughout the entire
+                  recording. Layered over this music is a loud, harsh,
+                  high-pitched mechanical buzzing, characteristic of an electric
+                  motorized tool like a rotary tool or Dremel being engaged. This
+                  motorized sound is accompanied by a harsh, metallic scraping
+                  and grinding noise, suggesting a hard object being moved or
+                  shaped against a solid surface. At 0:04, the motorized buzzing
+                  abruptly stops, replaced by a sharp metallic clack or snap,
+                  likely the tool being switched off or set down. At 0:06, the
+                  motorized buzzing and harsh scraping noise resumes at a higher
+                  pitch and intensity. From 0:08 to 0:12, the motorized tool abruptly stops, giving
+                  way to a loud, harsh, high-pitched squealing and scraping
+                  sound. This abrasive, friction-like noise features a
+                  fluctuating pitch and intensity, strongly suggesting a heavy,
+                  rough material like wood or metal being dragged or rubbed
+                  vigorously across a hard surface, such as a workshop floor or
+                  metal tool. From 00:12 to 00:19, the sound transitions to a
+                  slightly lower-pitched, steady motorized whirring, suggesting a
+                  drill or a different sanding attachment running continuously.
+                  At 0:19, the grinding stops completely and a male voice enters,
+                  speaking in a clear, conversational tone with a relaxed,
+                  instructional cadence. He states, "So I'll let it sit in the
+                  bin for about fifteen minutes and get a good soak of mineral
+                  oil." At 0:24, following a brief pause, he continues, "And then
+                  I'll, uh, apply some beeswax, mineral oil mixture to the sur-
+                  the surface of it," exhibiting a slight vocal disfluency by
+                  repeating the word "the." During his speech, faint handling
+                  noises, like objects being moved or set down, are audible in
+                  the background. At 0:32, the man finishes speaking, leaving
+                  only the continuous, upbeat instrumental music to play out. At
+                  0:41, the music begins a gradual fade-out, reaching complete
+                  silence by 0:43.
+                </p>
+              </details>
+            </article>
+
+            <article class="demo-card">
+              <div class="demo-heading">
+                <div>
+                  <span class="input-label">Audio + video input</span>
+                  <h3>A Christmas windmill</h3>
+                </div>
+                <!--<span class="sample-id">0001116</span>-->
+              </div>
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/0001116-poster.png"
+              >
+                <source src="assets/0001116.mp4" type="video/mp4" />
+                Your browser does not support HTML video.
+              </video>
+              <p class="demo-summary">
+                With both modalities, AudioMap follows dialogue turns, voice
+                characteristics, music and sound effects, the central conflict,
+                and the crowd response.
+              </p>
+              <p class="demo-note">
+                Both the soundtrack and visual frames were available to the
+                model.
+              </p>
+              <details>
+                <summary>Click to view the full generated caption</summary>
+                <p class="caption">
+                  At 0:00, the audio opens with a wide-stereo, synthesized whoosh
+                  and a heavy, reverberant thud, immediately establishing a
+                  spacious, highly reverberant acoustic environment that strongly
+                  suggests a large, cavernous indoor space like a hall or church.
+                  Beneath this initial impact, a continuous, low-frequency
+                  ominous drone begins, accompanied by a faint, rhythmic ticking
+                  or pulsing sound, as a bright, resonant chime or bell-like sound
+                  effect rings out and gradually fades. From 0:01 to 0:06, a
+                  female speaker with a bright, welcoming tone and a General
+                  American accent says, "Come on in. Welcome to your Christmas
+                  tour. You, sir, with the camera around your neck." At 0:06, a
+                  male speaker with a deep, resonant, and slightly gravelly voice
+                  responds, "Brady Schultz," prompting the female speaker to
+                  reply with a teasing, slightly amused tone, "Welcome, Brady. Or
+                  should I say, welcome back." At 0:10, a second female speaker
+                  with a slightly higher, softer, and more conversational pitch
+                  asks, "You know that guy?" to which the first female replies,
+                  "We dated in high school. He dumped me right before prom,"
+                  followed by a dramatic musical swell of brass and strings. At
+                  0:15, a sharp, percussive orchestral hit punctuates the dialogue
+                  as a mature, authoritative female voice states, "I sold the
+                  deed to the Windmill Way property." The male voice then speaks
+                  with confident, business-like projection, "Windmill Way will
+                  be the biggest tourist spot on the map." At 0:21, the first
+                  female speaker counters with a direct, confrontational question,
+                  asking, "By demolishing the windmill on Windmill Way? You're
+                  gonna be on the naughty list for a very long time." At 0:26,
+                  the first female speaker urgently pleads, "Give me a chance to
+                  save it," prompting the male to reply, "I want to help. And
+                  keep my job, if possible." At 0:31, another loud, reverberant
+                  impact or boom sound effect hits, followed by a tense musical
+                  swell. From 0:32 to 0:38, the first female speaker returns to a
+                  softer, more sincere tone, stating, "The windmill is the heart
+                  and soul of this town," while the sound of a crowd cheering and
+                  applauding becomes clearly audible in the background, and the
+                  first female speaker adds, "It truly is a historical landmark.
+                  We have a thousand signatures so far." At 0:38, the first male
+                  speaker delivers a dramatic, subdued line, saying, "I truly
+                  underestimated the love for this mill." At 0:41, the first
+                  female speaker begins to say, "We're the big..." before the
+                  audio abruptly cuts off. Throughout the entire clip, the
+                  dialogue is mixed prominently in the center of the stereo
+                  field, exhibiting a dry, close-mic'd quality with heavy dynamic
+                  range compression and a noticeable low-frequency proximity
+                  effect, while the background music, sound effects, and
+                  cavernous room tone are panned widely across the left and right
+                  channels, creating a cinematic, highly produced atmosphere.
+                </p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gray abstract-section">
+        <div class="container">
+          <p class="section-kicker">Paper at a glance</p>
+          <h2>Abstract</h2>
+
+          <div class="abstract-layout">
+            <div class="prose abstract-copy">
+              <p>
+                Time-aware dense audio captioning (TDAC) aims to generate
+                multiple fine-grained attributes (dense) of the audio with
+                precise time boundaries (time-aware). Existing methods struggle
+                to achieve these two goals and mainly rely on supervised
+                fine-tuning, yielding sub-optimal performance. While
+                reinforcement learning (RL) shows promise, applying it to TDAC
+                faces two main challenges: (1) existing rewards are too coarse
+                to supervise multi-event, multi-attribute, and multi-relation
+                descriptions in a fine-grained manner; and (2) temporal
+                supervision is difficult for free-form captions, where flexible
+                event-time expressions make reliable event-time correspondence
+                challenging. To address these challenges, we propose
+                <strong>AudioMap</strong>, a novel RL-based TDAC framework, which
+                shifts to a unified cloze-and-choice reward paradigm.
+                Specifically, we introduce the Evidence Sufficiency Reward (ESR)
+                with an asymmetric hierarchical scoring mechanism to promote
+                fine-grained accuracy and descriptive richness across diverse
+                acoustic dimensions. Furthermore, we design the
+                Event-Conditioned Temporal Reward (ECTR) to structurally bind
+                timestamps to event semantics via temporal IoU, accompanied by a
+                dual-curriculum learning strategy to facilitate the training
+                process. Finally, to support this task, we construct the first
+                time-aware fine-grained audio captioning dataset,
+                AudioMapCap-44K, which contains 44K carefully annotated captions.
+                Extensive experiments across diverse benchmarks show that
+                AudioMap achieves state-of-the-art (SOTA) performance among
+                open-source models and delivers competitive or superior results
+                relative to proprietary models.
+              </p>
+            </div>
+
+            <aside class="abstract-contract" aria-label="Abstract contribution map">
+              <div>
+                <span>Problem</span>
+                <p>
+                  Existing rewards cannot identify which event, attribute, or
+                  event-time relation is missing, contradicted, or misplaced.
+                </p>
+              </div>
+              <div>
+                <span>Core idea</span>
+                <p>
+                  Turn free-form caption evaluation into localized semantic and
+                  temporal examinations with verifiable answers.
+                </p>
+              </div>
+              <div>
+                <span>Evidence</span>
+                <p>
+                  Benchmark, user-study, qualitative, and ablation results
+                  evaluate event coverage, fine-grained detail, caption
+                  correctness, and temporal grounding.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <figure class="figure abstract-figure">
+            <img
+              src="assets/reward-paradigm.png"
+              alt="Comparison of caption reward paradigms"
+            />
+            <figcaption>
+              <strong>Reward paradigm overview.</strong> Scalar and checklist
+              rewards collapse supervision, whereas AudioMap maps individual
+              evidence and event-time relations to verifiable signals.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-kicker">Learning framework</p>
+          <h2>Method</h2>
+          <p class="section-lead">
+            AudioMap converts one free-form dense caption into localized checks
+            of acoustic evidence and event-specific temporal alignment.
+          </p>
+
+          <div class="training-sequence" aria-label="Training sequence">
+            <div><span>01</span><strong>SFT</strong><small>0-30 s clips</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>02</span><strong>SFT</strong><small>longer clips</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>03</span><strong>GRPO</strong><small>ESR + length</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>04</span><strong>GRPO</strong><small>full rewards</small></div>
+          </div>
+
+          <figure class="figure framework-figure">
+            <img
+              src="assets/framework.png"
+              alt="AudioMap training framework"
+              loading="lazy"
+            />
+            <figcaption>
+              SFT proceeds from shorter to longer inputs. GRPO first optimizes
+              ESR with length regularization and then adds ECTR.
+            </figcaption>
+          </figure>
+
+          <div class="method-grid">
+            <article>
+              <h3>Evidence Sufficiency Reward</h3>
+              <p>
+                Multi-choice cloze questions cover speech, music, sound events,
+                acoustic scenes, source attributes, audio quality, and event
+                relations. Correct evidence receives +1, absent evidence -0.5,
+                and incorrect evidence -1.
+              </p>
+            </article>
+            <article>
+              <h3>Event-Conditioned Temporal Reward</h3>
+              <p>
+                The examiner extracts the interval associated with a specific
+                event from the generated caption. Temporal IoU scores the
+                event-interval pair rather than isolated numeric tokens.
+              </p>
+            </article>
+            <article>
+              <h3>Dual Curriculum</h3>
+              <p>
+                SFT moves from clips up to 30 seconds to longer inputs. GRPO
+                first learns evidence coverage and length control, then adds
+                event-time grounding.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gray">
+        <div class="container">
+          <p class="section-kicker">Training corpus</p>
+          <h2>AudioMapCap-44K</h2>
+          <div class="stats">
+            <div><strong>43,870</strong><span>caption pairs</span></div>
+            <div><strong>769.7 h</strong><span>audio duration</span></div>
+            <div><strong>80 / 20</strong><span>audio / audiovisual SFT</span></div>
+            <div><strong>12,500</strong><span>GRPO samples</span></div>
+          </div>
+          <aside
+            class="dataset-overview"
+            aria-label="Dataset construction overview"
+          >
+            <p class="dataset-overview-label">Construction overview</p>
+            <p class="dataset-copy">
+              An iterative three-stage pipeline creates an initial time-aware
+              caption, asks targeted follow-up questions for missing acoustic
+              evidence, and integrates the results. Rule-based filtering,
+              GPT-4.1 completeness scoring, and manual inspection are used for
+              quality control. AudioMap is initialized from Qwen2.5-Omni; the
+              same model supports audio-only and audio-visual inputs.
+            </p>
+          </aside>
+          <div class="dataset-pipeline" aria-label="Dataset construction pipeline">
+            <article>
+              <span>1</span>
+              <div>
+                <h3>Initial caption</h3>
+                <p>Generate a time-aware description from the source clip.</p>
+              </div>
+            </article>
+            <article>
+              <span>2</span>
+              <div>
+                <h3>Targeted follow-up</h3>
+                <p>Probe missing acoustic attributes and event relations.</p>
+              </div>
+            </article>
+            <article>
+              <span>3</span>
+              <div>
+                <h3>Integrate and filter</h3>
+                <p>Merge evidence, score completeness, and inspect quality.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-kicker">Empirical evidence</p>
+          <h2>Results</h2>
+          <p class="section-lead">
+            Direct caption evaluation, caption-conditioned question answering,
+            temporal grounding, and human ratings test complementary parts of
+            the contribution.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="assets/results-audio-only.png"
+              alt="Audio-only comparison with state-of-the-art methods"
+              loading="lazy"
+            />
+            <figcaption>
+              Audio-only comparison on Omni-Cloze, MMSU, MMAR, MMAU, and TACOS.
+            </figcaption>
+          </figure>
+
+          <div class="result-grid">
+            <div>
+              <small>Direct caption evaluation</small>
+              <strong>64.6</strong>
+              <span>Omni-Cloze</span>
+              <p>+8.3 over the strongest listed open-source captioner.</p>
+            </div>
+            <div>
+              <small>Caption-conditioned QA</small>
+              <strong>72.4</strong>
+              <span>MMAU</span>
+              <p>+1.4 over the strongest listed open-source baseline.</p>
+            </div>
+            <div>
+              <small>Temporal grounding</small>
+              <strong>57.4</strong>
+              <span>TACOS</span>
+              <p>+10.2 over TimeChat-Captioner.</p>
+            </div>
+          </div>
+
+          <aside class="user-study" aria-label="Human evaluation results">
+            <div class="user-study-copy">
+              <p class="section-kicker">Human evaluation</p>
+              <h3>Consistent gains across four caption dimensions</h3>
+              <p>
+                Twenty-three participants rated AudioMap-7B highest on event
+                coverage, fine-grained detail, correctness, and temporal
+                grounding using a 1-5 mean opinion score.
+              </p>
+            </div>
+            <div class="mos-grid">
+              <div><strong>4.56</strong><span>Event coverage</span></div>
+              <div><strong>4.75</strong><span>Fine-grained detail</span></div>
+              <div><strong>4.38</strong><span>Correctness</span></div>
+              <div><strong>4.41</strong><span>Temporal grounding</span></div>
+            </div>
+          </aside>
+
+          <figure class="figure compact">
+            <img
+              src="assets/results-audiovisual.png"
+              alt="Audio-visual Omni-Cloze comparison"
+              loading="lazy"
+            />
+            <figcaption>
+              With audio-visual input, AudioMap-7B reaches 64.9 on Omni-Cloze.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section gray qualitative-section">
+        <div class="container">
+          <p class="section-kicker">Qualitative evidence</p>
+          <h2>What the Captions Recover</h2>
+          <p class="section-lead">
+            Figure 4 contrasts the original Qwen2.5-Omni-7B captions with
+            AudioMap-7B on speaker disentanglement and multi-type acoustic
+            coverage.
+          </p>
+
+          <figure class="figure qualitative-figure">
+            <img
+              src="assets/qualitative-comparison.png"
+              alt="Qualitative comparison between Qwen2.5-Omni-7B and AudioMap-7B"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Figure 4.</strong> AudioMap separates overlapping speaker
+              turns and covers speech, music, sound events, attributes, and
+              temporal structure in greater detail.
+            </figcaption>
+          </figure>
+
+          <div class="qualitative-readout">
+            <article>
+              <span>01</span>
+              <div>
+                <h3>Speaker disentanglement</h3>
+                <p>
+                  Distinguishes multiple interviewers and grounds accent,
+                  delivery, and timing to the corresponding turn.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h3>Cross-type coverage</h3>
+                <p>
+                  Integrates speech, music, acoustic events, source attributes,
+                  and their temporal progression in one caption.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-kicker">Component evidence</p>
+          <h2>Ablations</h2>
+          <div class="ablation-grid">
+            <figure class="figure">
+              <img
+                src="assets/ablation-pipeline.png"
+                alt="Post-training and reward ablation"
+                loading="lazy"
+              />
+              <figcaption>
+                Effects of SFT, GRPO, curriculum, asymmetric scoring, and reward
+                design.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <img
+                src="assets/ablation-rewards.png"
+                alt="Ablation of ESR, ECTR, and length reward"
+                loading="lazy"
+              />
+              <figcaption>
+                ESR improves semantic coverage; ECTR provides the largest
+                temporal gain.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense
+        Audio Captioning
+      </div>
+    </footer>
+  </body>
+</html>
