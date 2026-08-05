@@ -1,4 +1,4 @@
-# AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense Audio Captioning.
+# AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense Audio Captioning
 
 
 [![project Page](https://img.shields.io/badge/GitHub.io-Project-blue?logo=Github&style=flat-square)](https://ryysayhi.github.io/AudioMap/)
