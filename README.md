@@ -1,7 +1,7 @@
 # AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense Audio Captioning
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-AudioMap--Captioner-1B2838?logo=githubpages&logoColor=white)](https://ryysayhi.github.io/AudioMap/)
-![Paper](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b)
+[![Paper](https://img.shields.io/badge/arXiv-2608.09559-b31b1b)](https://arxiv.org/pdf/2608.09559)
 ![Model](https://img.shields.io/badge/🤗%20Hugging%20Face-Model%20Coming%20Soon-blue)
 ![Dataset](https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset%20Coming%20Soon-green)
 
@@ -18,6 +18,19 @@ Time-aware dense audio captioning (TDAC) aims to generate multiple fine-grained 
 
 <p align="center"><strong>Overview of the AudioMap Framework.</strong></p>
 
-## 📀 Checkpoints
+## 📀 Checkpoints and Quick Start
 
 coming soon...
+
+## 📚 Citation
+
+If you find our work useful, please consider citing:
+
+```
+@article{rong2026audiomap,
+  title={AudioMap: Cloze-and-Choice Reinforcement Learning for Time-Aware Dense Audio Captioning},
+  author={Rong, Yan and Ma, Fengji and Li, Xu and Wang, Jinting and Zhang, Chen and Liu, Li},
+  journal={arXiv preprint arXiv:2608.09559},
+  year={2026}
+}
+```
