@@ -2,7 +2,7 @@
 
 [![Project Page](https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-AudioMap--Captioner-1B2838)](https://ryysayhi.github.io/AudioMap/)
 [![Paper](https://img.shields.io/badge/arXiv-2608.09559-b31b1b)](https://arxiv.org/pdf/2608.09559)
-[![GitHub](https://img.shields.io/badge/GitHub-GitHub-181717?logo=github&logoColor=white)](https://github.com/ryysayhi/AudioMap)
+[![GitHub](https://img.shields.io/badge/GitHub-AudioMap-181717?logo=github&logoColor=white)](https://github.com/ryysayhi/AudioMap)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue)](https://huggingface.co/KlingTeam/AudioMap)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-AudioMapCap--50K-green)](https://huggingface.co/KlingTeam/AudioMap/blob/main/AudioMapCap_50k_captioning.jsonl)
 
@@ -10,7 +10,7 @@
 ## 📢 News
 
 - **[2026-12]** We released [AudioMap-7B](https://huggingface.co/KlingTeam/AudioMap/tree/main/Audiomap-7B), [AudioMap-3B](https://huggingface.co/KlingTeam/AudioMap/tree/main/Audiomap-3B), and [AudioMapCap-50K](https://huggingface.co/KlingTeam/AudioMap/blob/main/AudioMapCap_50k_captioning.jsonl) on Hugging Face.
-- **[2026-12]** AudioMap has been accepted by AAAI 2027.
+- **[2026-12]** AudioMap has been accepted to AAAI 2027.
 - **[2026-08]** We posted the [AudioMap preprint](https://arxiv.org/abs/2608.09559) on arXiv.
 
 
@@ -28,7 +28,7 @@ Time-aware dense audio captioning (TDAC) aims to generate multiple fine-grained 
 
 ## 🗂️ Dataset
 
-**AudioMapCap-50K** is available on [Hugging Face](https://huggingface.co/KlingTeam/AudioMap/blob/main/AudioMapCap_50k_captioning.jsonl). Its **49,924** timestamped captions cover **39,940 audio clips** and **9,984 videos**. The JSONL download (209 MB) includes filenames, prompts, and captions only.
+We release **AudioMapCap-50K**, an expanded version of the AudioMapCap dataset introduced in our paper, on [Hugging Face](https://huggingface.co/KlingTeam/AudioMap/blob/main/AudioMapCap_50k_captioning.jsonl). It contains **49,924** fine-grained, timestamped captions covering 39,940 audio clips and 9,984 videos. The release includes annotations only, with media filenames, prompts, and captions.
 
 ### 📥 Download the Annotations
 
