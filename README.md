@@ -62,16 +62,29 @@ Each excerpt comes from `messages[1].content`. Row numbers start at 1.
 
 ## 🚀 Quick Start
 
-### 1. 📥 Download AudioMap-7B
+Both examples use vLLM on GPUs `0` and `1`. Start with a short clip of your own. You can run either example without downloading the AudioMapCap annotations.
+
+### 1. 📥 Set Up the Environment and Download AudioMap-7B
+
+The following setup targets Python 3.10 on x86-64 Linux (e.g., Ubuntu 22.04) with a compatible NVIDIA driver. In a fresh environment, install the inference dependencies and the Hugging Face CLI.
+
+```bash
+python -m pip install "vllm==0.19.0" "transformers==4.57.6" \
+    "qwen-omni-utils[decord]==0.0.9" "huggingface_hub==0.36.2"
+```
+
+Download AudioMap-7B and run the examples from the same working directory.
 
 ```bash
 hf download KlingTeam/AudioMap --include "Audiomap-7B/*" \
     --local-dir ./checkpoints
 ```
 
+To use **AudioMap-3B**, replace `Audiomap-7B` with `Audiomap-3B` in the download command and in `MODEL_PATH` in either example.
+
 ### 2. 🎧 Caption a Single Audio Clip
 
-Replace `example.wav` with your audio file. This example loads AudioMap-7B with vLLM on GPUs `0` and `1`.
+Replace `example.wav` with your audio file. Save the following code as `caption_audio.py` and run `python caption_audio.py`.
 
 ```python
 import os
@@ -109,24 +122,15 @@ if __name__ == "__main__":
     )
 
     prompt_text = (
-        "Provide an exhaustive timestamped caption of this audio clip, "
-        "leaving out no audible detail. Describe everything strictly based "
-        "on the audio in chronological order. Use timestamp spans in the "
-        "exact bracket format [MM:SS - MM:SS] before each principal audible "
-        "event. For instantaneous events, using the same start and end time "
-        "is acceptable, such as [00:15 - 00:15]. Use separate timestamp "
-        "spans for distinct speech turns, music sections, sound effects, "
-        "background changes, edits, or transitions. Overlapping timestamp "
-        "spans are allowed when events truly overlap. Avoid tiny low-value "
-        "micro-timestamps, but do not merge multiple meaningful events into "
-        "one broad timestamp. When speech is present, provide the full "
-        "transcription of all discernible spoken content rather than a "
-        "summary or paraphrase, and include speaker turns, speaker "
-        "characteristics, accents, tone, emotions, music, ambient sounds, "
-        "background noise, sound effects, and other notable acoustic "
-        "events. When sung vocals or lyrics are discernible, transcribe "
-        "them as faithfully as possible rather than replacing them with a "
-        "generic music description."
+        "Provide an exhaustive timestamped caption of this audio clip, leaving out no audible detail. "
+        "Describe everything strictly based on the audio in chronological order. "
+        "Use timestamp spans in the exact bracket format [MM:SS - MM:SS] before each principal audible event. "
+        "For instantaneous events, using the same start and end time is acceptable, such as [00:15 - 00:15]. "
+        "Use separate timestamp spans for distinct speech turns, music sections, sound effects, background changes, edits, or transitions. "
+        "Overlapping timestamp spans are allowed when events truly overlap. "
+        "Avoid tiny low-value micro-timestamps, but do not merge multiple meaningful events into one broad timestamp. "
+        "When speech is present, provide the full transcription of all discernible spoken content rather than a summary or paraphrase, and include speaker turns, speaker characteristics, accents, tone, emotions, music, ambient sounds, background noise, sound effects, and other notable acoustic events. "
+        "When sung vocals or lyrics are discernible, transcribe them as faithfully as possible rather than replacing them with a generic music description."
     )
     messages = [{
         "role": "user",
@@ -148,11 +152,91 @@ if __name__ == "__main__":
     print(outputs[0].outputs[0].text.strip())
 ```
 
-To use **AudioMap-3B**, replace `Audiomap-7B` with `Audiomap-3B` in the download command and in `MODEL_PATH`.
+### 3. 🎬 Caption Audio with Video Context
 
-### 3. 🕒 Read the Timestamps
+AudioMap uses video frames to help identify speakers, sound sources, and event timing. The caption describes only what you hear.
+
+Use `example.mp4` and a synchronized `example_audio.wav` from the same clip. If you only have the video, use FFmpeg to extract its first audio track as a 16 kHz mono WAV file.
+
+```bash
+ffmpeg -i example.mp4 -map 0:a:0 -vn -ac 1 -ar 16000 -c:a pcm_s16le example_audio.wav
+```
+
+Save the following code as `caption_audio_visual.py` and run `python caption_audio_visual.py`. Keep `use_audio_in_video=False` because the WAV file already supplies the audio.
+
+```python
+import os
+from multiprocessing import set_start_method
+
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1"
+os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
+os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
+
+from qwen_omni_utils import process_mm_info
+from transformers import AutoProcessor
+from vllm import LLM, SamplingParams
+
+if __name__ == "__main__":
+    set_start_method("spawn", force=True)
+
+    MODEL_PATH = "./checkpoints/Audiomap-7B"
+    video_path = "example.mp4"
+    audio_path = "example_audio.wav"
+
+    llm = LLM(
+        model=MODEL_PATH,
+        trust_remote_code=True,
+        gpu_memory_utilization=0.85,
+        tensor_parallel_size=2,
+        limit_mm_per_prompt={"image": 0, "video": 1, "audio": 1},
+        max_num_seqs=50,
+        max_model_len=32768,
+        seed=1234,
+    )
+    sampling_params = SamplingParams(
+        temperature=0.6, top_p=0.95, top_k=20, max_tokens=2048
+    )
+    processor = AutoProcessor.from_pretrained(
+        MODEL_PATH, trust_remote_code=True
+    )
+
+    prompt_text = (
+        "Provide an exhaustive timestamped caption of the audio track in this video, leaving out no audible detail. "
+        "Describe only what is heard in chronological order. "
+        "Use timestamp spans in the exact bracket format [MM:SS - MM:SS] before each principal audible event. "
+        "For instantaneous events, using the same start and end time is acceptable, such as [00:15 - 00:15]. "
+        "Use separate timestamp spans for distinct speech turns, music sections, sound effects, background changes, edits, or transitions. "
+        "Overlapping timestamp spans are allowed when events truly overlap. "
+        "Avoid tiny low-value micro-timestamps, but do not merge multiple meaningful events into one broad timestamp. "
+        "When speech is present, transcribe all discernible spoken content as completely and faithfully as possible rather than summarizing or paraphrasing it. "
+        "When sung vocals or lyrics are discernible, transcribe them as faithfully as possible rather than replacing them with a generic music description. "
+        "The video may be used only as auxiliary context to help identify speakers, sound sources, and timing, but do not describe any visual content."
+    )
+    messages = [{
+        "role": "user",
+        "content": [
+            {"type": "video", "video": video_path},
+            {"type": "audio", "audio": audio_path},
+            {"type": "text", "text": prompt_text},
+        ],
+    }]
+    prompt = processor.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True
+    )
+    audios, _, videos = process_mm_info(messages, use_audio_in_video=False)
+    request = {
+        "prompt": prompt,
+        "multi_modal_data": {"video": videos, "audio": audios},
+        "mm_processor_kwargs": {},
+    }
+    outputs = llm.generate([request], sampling_params=sampling_params)
+    print(outputs[0].outputs[0].text.strip())
+```
+
+### 4. 🕒 Read the Timestamps
 
 Each event starts with `[MM:SS - MM:SS]`. For example, two speakers at `[00:27 - 00:29]` and `[00:28 - 00:30]` overlap for one second. An instantaneous event can have identical start and end times, such as `[00:48 - 00:48]`.
+
 
 ## 📊 Results
 
