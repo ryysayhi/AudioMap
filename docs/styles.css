@@ -85,30 +85,31 @@ h1 span {
   margin-top: 32px;
 }
 
-.resource-note {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.015em;
-  margin: 13px auto 0;
-}
-
 .resource-button {
   align-items: center;
-  appearance: none;
   background: var(--button-blue);
   border: 1px solid var(--button-blue-dark);
   border-radius: 999px;
   box-shadow: 0 8px 18px rgba(24, 63, 99, 0.16);
   color: var(--white);
-  cursor: default;
   display: inline-flex;
   font: inherit;
   gap: 12px;
   justify-content: center;
   min-width: 154px;
-  opacity: 1;
   padding: 13px 23px;
   text-align: center;
+  text-decoration: none;
+}
+
+.resource-button:hover,
+.resource-button:focus-visible {
+  background: var(--button-blue-dark);
+}
+
+.resource-button:focus-visible {
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 4px;
 }
 
 .resource-button span {
