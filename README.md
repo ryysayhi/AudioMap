@@ -33,7 +33,7 @@ We release **AudioMapCap-50K**, an expanded version of the AudioMapCap dataset i
 ### 📥 Download the Annotations
 
 ```bash
-pip install -U huggingface_hub
+python -m pip install "huggingface_hub==0.36.2"
 hf download KlingTeam/AudioMap AudioMapCap_50k_captioning.jsonl \
     --local-dir ./data
 ```
